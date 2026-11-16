@@ -1,0 +1,9 @@
+/* The interface is light only. */
+#theme-toggle {
+  display: none;
+}
+
+img.logo {
+  width: 420px;
+  max-width: 80vw;
+}

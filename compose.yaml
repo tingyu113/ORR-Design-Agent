@@ -1,0 +1,45 @@
+name: orr_agent
+
+services:
+  orr-agent:
+    build:
+      context: .
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unversioned}
+    image: orr-agent:local
+    container_name: orr-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+      - path: llm.env
+        required: false
+    environment:
+      ORR_RAG_MCP_URL: http://literature-rag-mcp:8000/mcp
+    ports:
+      - "127.0.0.1:8096:8000"
+    volumes:
+      - ./data:/srv/data
+      - ./runs:/srv/runs
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 4g
+    networks:
+      - default
+      - research-mcp-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  research-mcp-net:
+    external: true

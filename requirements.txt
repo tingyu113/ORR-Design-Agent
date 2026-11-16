@@ -1,0 +1,10 @@
+pandas>=2.2,<3
+numpy
+scipy
+matplotlib
+openpyxl
+openai
+ase>=3.23
+scikit-image
+chainlit==2.11.1
+pytest

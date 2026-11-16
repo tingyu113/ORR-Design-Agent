@@ -1,0 +1,9 @@
+.venv/
+.env
+llm.env
+__pycache__/
+.pytest_cache/
+.files/
+data/
+runs/
+video/

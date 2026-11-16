@@ -1,0 +1,10 @@
+.venv
+.git
+.env
+llm.env
+data
+runs
+tests
+video
+scripts
+__pycache__

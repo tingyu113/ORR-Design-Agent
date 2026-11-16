@@ -1,0 +1,11 @@
+{
+  "custom_fonts": [],
+  "variables": {
+    "light": {
+      "--background": "0 0% 100%",
+      "--primary": "178 30% 43%",
+      "--primary-foreground": "0 0% 100%",
+      "--ring": "178 30% 43%"
+    }
+  }
+}
